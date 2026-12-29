@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>MKU Interactive Play – Yetişkin Paneli</title>
+<link rel="stylesheet" href="css/panel.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>MKU</b> Interactive Play <small id="ver"></small></div>
+  <div class="pills">
+    <span class="pill" id="pScreen" title="Projeksiyon ekranı">🖥️ —</span>
+    <span class="pill" id="pCam" title="Kamera">📷 kapalı</span>
+    <span class="pill" id="pInput" title="Giriş modu">🖱️ Fare</span>
+    <span class="pill" id="pPeople" title="Görülen kişi">👤 0</span>
+    <span class="pill" id="pFps" title="Sahne kare hızı">— fps</span>
+  </div>
+</header>
+<nav id="nav">
+  <button data-tab="games" class="on">🎮<span>Oyunlar</span></button>
+  <button data-tab="camera">📷<span>Kamera ve<br>Kalibrasyon</span></button>
+  <button data-tab="screen">🖥️<span>Projeksiyon</span></button>
+  <button data-tab="night">🌙<span>Gece Modu</span></button>
+  <button data-tab="settings">⚙️<span>Ayarlar ve<br>Yardım</span></button>
+</nav>
+<main>
+  <!-- OYUNLAR -->
+  <section id="tab-games" class="tab on">
+    <div class="row between">
+      <h1>Oyun seçin</h1>
+      <div class="seg" id="profiles">
+        <button data-p="toddler">👶 Minik<small>2–4 yaş · baskısız</small></button>
+        <button data-p="child" class="on">🧒 Çocuk<small>5–9 yaş</small></button>
+        <button data-p="adult">🧑 Yetişkin<small>hızlı ve zor</small></button>
+      </div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div id="nowPlaying" class="card wide">
+      <div class="np-title" id="npTitle">Seçili oyun yok</div>
+      <div class="np-stats"><span id="npStatus">—</span><span id="npScore">Puan 0</span><span id="npStage">Etap —</span><span id="npTime"></span></div>
+      <div class="bar"><i id="npBar"></i></div>
+      <div class="row gap" id="gameOpts"></div>
+    </div>
+  </section>
+
+  <!-- KAMERA -->
+  <section id="tab-camera" class="tab">
+    <div class="grid2">
+      <div class="card">
+        <h2>Kamera</h2>
+        <p class="note">🔒 Kamera görüntüsü yalnızca bu bilgisayarda, bellekte işlenir. Kaydedilmez, internete gönderilmez, yüz tanıma yapılmaz.</p>
+        <label>Kamera seçin<select id="camSel"></select></label>
+        <div class="row gap">
+          <button class="big" id="camOpen">📷 Kamerayı aç</button>
+          <button id="camClose">Kapat</button>
+          <button id="camRefresh" title="Listeyi yenile">↻</button>
+        </div>
+        <div class="kv" id="camInfo"></div>
+        <h3>Giriş modu</h3>
+        <div class="seg" id="inputMode">
+          <button data-m="camera">📷 Kamera ile oyna</button>
+          <button data-m="mouse" class="on">🖱️ Fare / dokunmatik (test)</button>
+        </div>
+        <div class="row gap wrap">
+          <label class="chk"><input type="checkbox" id="mirror" checked> Ayna (kamera oyunculara bakıyor)</label>
+          <label class="chk"><input type="checkbox" id="showFeet" checked> Ayak işaretlerini göster</label>
+          <label class="chk"><input type="checkbox" id="flipFloor" checked> Zemin oyunlarını 180° çevir (yazılar projektör tarafında kalır, oyuncunun gölgesi üstüne düşmez)</label>
+        </div>
+        <button id="neutral">🧍 Nötr duruşu kaydet (Neon Run ve dans için: oyuncu düz dursun)</button>
+      </div>
+      <div class="card">
+        <h2>Canlı önizleme</h2>
+        <div id="prevWrap"><img id="prev" alt=""><div id="prevMsg">Kamera kapalı</div></div>
+        <p class="small">İskelet ve ayaklar: <b class="blue">Mavi = 1. oyuncu</b>, <b class="orange">Turuncu = 2. oyuncu</b>. Dolu daire: ayak yerde.</p>
+        <label class="chk"><input type="checkbox" id="prevOn" checked> Önizlemeyi göster</label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Projeksiyon kalibrasyonu</h2>
+      <p class="small">Kamera ile projeksiyon alanını eşler. Otomatik kalibrasyonda projektör sırayla 12 beyaz nokta yansıtır ve kamera bunları bulur; ardından 11 bağımsız noktada doğrulama yapılır.</p>
+      <div class="row gap wrap">
+        <button class="big" id="calAuto">✨ Otomatik kalibrasyon</button>
+        <button id="calManual">✋ Elle 4 köşe</button>
+        <button id="calVerify">🎯 Elle doğrulama (11 nokta)</button>
+        <button id="calAlign">⭐ Ayak hizalama (oyuncu yıldıza basar)</button>
+        <button id="calTest">▦ Test deseni</button>
+        <button id="calEnd">✖ Kalibrasyon ekranını kapat</button>
+      </div>
+      <div id="calMsg" class="msg"></div>
+      <div class="kv" id="calInfo"></div>
+      <div class="row gap"><label>Projeksiyon genişliği (cm)<input type="number" id="floorW" min="0" step="1"></label><label>yüksekliği (cm)<input type="number" id="floorH" min="0" step="1"></label><button id="floorSave">Kaydet</button></div>
+    </div>
+  </section>
+
+  <!-- EKRAN -->
+  <section id="tab-screen" class="tab">
+    <div class="card">
+      <h2>Projeksiyon ekranı</h2>
+      <p class="small">Oyunların yansıtılacağı ekranı seçin. Windows ayarı “Genişlet” olmalıdır (Win+P → Genişlet).</p>
+      <div id="screens" class="screens"></div>
+      <div class="row gap wrap">
+        <label class="chk"><input type="checkbox" id="fullscreen" checked> Seçili ekranda tam ekran</label>
+        <button id="blackOn" class="big dark">⬛ Siyah ekran (Ctrl+B)</button>
+        <button id="blackOff">Siyah ekranı kaldır</button>
+        <button id="testPattern">▦ Test deseni</button>
+      </div>
+      <p class="note">Siyah ekran projektörü kapatmaz; yalnızca görüntüyü karartır. Projektörü kendi düğmesinden kapatın.</p>
+    </div>
+  </section>
+
+  <!-- GECE -->
+  <section id="tab-night" class="tab">
+    <div class="row between"><h1>Gece modu atmosferleri</h1>
+      <div class="row gap"><button class="big" id="nStart">🌙 Başlat</button><button id="nPause">⏯ Duraklat/Devam</button><button id="nNext">⏭ Sonraki</button><button id="nStop">■ Bitir</button></div></div>
+    <div id="scenes" class="cards scenes"></div>
+    <div class="card">
+      <div class="grid3">
+        <label>Parlaklık <output id="oBright"></output><input type="range" id="nBright" min="10" max="100"></label>
+        <label>Hareket <output id="oMotion"></output><input type="range" id="nMotion" min="0" max="100"></label>
+        <label>Ses <output id="oVol"></output><input type="range" id="nVol" min="0" max="80"></label>
+        <label>Uyku zamanlayıcı<select id="nTimer"><option value="0">Kapalı</option><option>15</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select></label>
+        <label>Otomatik değişim<select id="nRotate"><option value="0">Kapalı</option><option value="5">5 dk</option><option value="10">10 dk</option><option value="15">15 dk</option><option value="30">30 dk</option></select></label>
+        <label>Çerçeve<select id="nFrame"><option value="none">Yok</option><option value="classic">Klasik</option><option value="arch">Kemer</option><option value="round">Yuvarlak</option></select></label>
+      </div>
+      <div class="row gap wrap"><label class="chk"><input type="checkbox" id="nSound"> Doğa sesleri</label><button id="nMedia">🖼️ Kendi resmim/videom…</button><button id="nMediaClear">Kendi medyamı kaldır</button><span id="nState" class="small"></span></div>
+      <p class="small">Zamanlayıcı bitince görüntü yavaşça kararır ve sahne siyah kalır. Projektör kendiliğinden kapanmaz.</p>
+    </div>
+  </section>
+
+  <!-- AYARLAR -->
+  <section id="tab-settings" class="tab">
+    <div class="grid2">
+      <div class="card">
+        <h2>Ses</h2>
+        <label>Genel ses <input type="range" id="vol" min="0" max="1" step="0.05"></label>
+        <label>Müzik <input type="range" id="music" min="0" max="1" step="0.05"></label>
+        <div class="row gap"><button id="muteBtn">🔇 Sessiz</button><button id="ttsTest">🗣️ Sesli yönergeyi dene</button></div>
+        <div class="kv" id="ttsInfo"></div>
+        <h2>Poz modeli</h2>
+        <div class="seg" id="model"><button data-v="lite">Hızlı</button><button data-v="full" class="on">Dengeli</button><button data-v="heavy">Hassas</button></div>
+        <h2>Ayak algılama</h2>
+        <div class="seg" id="floorDetect"><button data-v="auto" class="on">Otomatik</button><button data-v="pose">İskelet</button><button data-v="floor">Zemin (yalnız ayak)</button></div>
+        <p class="hint">Kamera oyuncuyu baştan ayağa göremiyorsa <b>Zemin</b> seçin: ayaklar projeksiyon ışığındaki değişimden bulunur (otomatik kalibrasyon gerekir).</p>
+        <label>En çok kişi <select id="numPoses"><option value="1">1</option><option value="2" selected>2</option></select></label>
+      </div>
+      <div class="card help">
+        <h2>Hızlı kullanım</h2>
+        <ol>
+          <li><b>Projeksiyon</b> sekmesinden projektör ekranını seçin.</li>
+          <li><b>Kamera</b> sekmesinde kamerayı açın, önizlemede oyun alanının tamamı görünsün.</li>
+          <li><b>Otomatik kalibrasyon</b> yapın (oda loş, alan boş). Olmazsa “Elle 4 köşe”.</li>
+          <li>Giriş modunu <b>Kamera ile oyna</b> yapın, profili seçin, oyuna dokunun, <b>▶ Başlat</b>.</li>
+        </ol>
+        <h2>Güvenlik</h2>
+        <ul><li>Oyun alanında kaygan zemin, kablo ve sert eşya olmasın.</li><li>Küçük çocuklar yalnız yetişkin gözetiminde oynar.</li><li>Projektörün ışığına doğrudan bakılmasın.</li><li>Acil durumda <b>Esc</b> (sahne) veya <b>Duraklat</b>.</li></ul>
+        <p class="small">Klavye (sahne penceresi): Boşluk başlat · Esc duraklat · B siyah ekran · M sessiz · Ok tuşları/WASD hareket</p>
+        <p class="small" id="about"></p>
+        <button id="quit" class="dark">Uygulamadan çık</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="ctrl">
+  <button class="go" id="bStart">▶ Başlat</button>
+  <button id="bPause">⏸ Duraklat</button>
+  <button id="bResume">⏵ Devam</button>
+  <button id="bRestart">↻ Yeniden</button>
+  <button id="bTutorial">❓ Nasıl oynanır</button>
+  <button id="bIdle">■ Bitir</button>
+  <span class="sp"></span>
+  <button id="bBlack" class="dark">⬛ Siyah</button>
+  <button id="bMute">🔊 Ses</button>
+</footer>
+<div id="toasts"></div>
+<div id="calBusy" hidden></div>
+<div id="calDone" class="calDone" hidden><h3></h3><p></p><div class="row gap"><button class="big next"></button><button class="close" onclick="this.closest('.calDone').hidden=true">Kapat</button></div></div>
+<script src="vendor/qwebchannel.js"></script>
+<script type="module" src="js/panel.js"></script>
+</body>
+</html>

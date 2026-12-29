@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>MKU Interactive Play — Sahne</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none;user-select:none}
+  body.cursor{cursor:crosshair}
+  #wrap{position:absolute;left:0;top:0;transform-origin:0 0}
+  #gl,#ui{position:absolute;left:0;top:0;width:1280px;height:720px;display:block}
+  #gl{visibility:hidden}
+  #black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}
+  #black.on{opacity:1}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script src="vendor/qwebchannel.js"></script>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="wrap"><canvas id="gl" width="1280" height="720"></canvas><canvas id="ui" width="1280" height="720"></canvas></div>
+<div id="black"></div>
+<script type="module" src="js/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+ {"wait": 7000, "panel": {"cmd": "camera.open", "name": "C170"}},
+ {"wait": 5000, "panel": {"cmd": "calib.footalign"}},
+ {"wait": 4000, "grab": "align_star1"},
+ {"wait": 62000, "grab": "align_end"}
+]

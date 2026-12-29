@@ -1,0 +1,10 @@
+.venv/
+build/
+dist/
+release/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*degisiklik.txt
+settings*.json

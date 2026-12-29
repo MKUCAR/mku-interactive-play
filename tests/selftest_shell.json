@@ -1,0 +1,11 @@
+[
+ {"wait": 6000, "grab": "01_start"},
+ {"wait": 500, "panel": {"cmd": "stage", "data": {"type": "select", "game": "bubbles", "profile": "child", "autostart": true, "skipTutorial": true}}},
+ {"wait": 6000, "grab": "02_bubbles"},
+ {"wait": 500, "panel": {"cmd": "stage", "data": {"type": "select", "game": "runner", "profile": "child", "autostart": true, "skipTutorial": true}}},
+ {"wait": 6000, "grab": "03_runner"},
+ {"wait": 500, "panel": {"cmd": "stage", "data": {"type": "night", "options": {"scene": "aurora"}}}},
+ {"wait": 5000, "grab": "04_night"},
+ {"wait": 500, "panel": {"cmd": "calib.test"}},
+ {"wait": 2000, "grab": "05_calibtest"}
+]

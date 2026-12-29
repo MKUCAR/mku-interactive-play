@@ -1,0 +1,5 @@
+[
+ {"wait": 7000, "panel": {"cmd": "camera.open", "name": "C170"}},
+ {"wait": 6000, "panel": {"cmd": "calib.auto"}},
+ {"wait": 50000, "grab": "calib_done"}
+]
