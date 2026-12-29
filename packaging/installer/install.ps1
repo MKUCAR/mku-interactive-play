@@ -3,7 +3,7 @@
 param([switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
-$name = 'MKU Interactive Play'; $ver = '2.27.1'
+$name = 'MKU Interactive Play'; $ver = '2.27.2'
 $src = Join-Path $PSScriptRoot 'MKUInteractivePlay.zip'
 $dst = Join-Path $env:LOCALAPPDATA "Programs\$name"
 $data = Join-Path $env:LOCALAPPDATA 'MKUTeknoloji\InteractivePlay'

@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## 2.27.2 (Aralık 2026)
+- **Sonbahar Yaprakları:** ağır çizim düzeltildi; görünüm aynı, kareler yaklaşık 8 kat hızlı çiziliyor (işlemciyle çizimde ölçüldü).
+
 ## 2.27.1 (Aralık 2026)
 - **Düzeltme:** kurulu sürümde kamera açılmıyordu (eksik modül); düzeltildi.
 - Kalibrasyon sürerken ilerleme şeridi; bitince panelde sonuç kutusu, projeksiyonda yazı ve sesli bildirim.

@@ -25,7 +25,17 @@ function leafSprites() {
   });
   return LEAF;
 }
-function drawLeaf(g, x, y, s, rot, ci, flip = 1) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s * flip); g.drawImage(leafSprites()[ci], -32, -32); g.restore(); }
+// Parlaklık basamakları önceden çizilir: her karede yaprak başına canvas filtresi kareyi ~0,8 sn'ye çıkarıyordu
+const LV0 = .72, LV1 = 1.12, LVN = 8;
+let LIT = null;
+function litLeaf(ci, b) {
+  LIT ||= leafSprites().map(src => Array.from({ length: LVN + 1 }, (_, k) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+    g.filter = `brightness(${LV0 + (LV1 - LV0) * k / LVN})`; g.drawImage(src, 0, 0); return cv;
+  }));
+  return LIT[ci][Math.round(clamp((b - LV0) / (LV1 - LV0), 0, 1) * LVN)];
+}
+function drawLeaf(g, x, y, s, rot, ci, flip = 1, img = leafSprites()[ci]) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s * flip); g.drawImage(img, -32, -32); g.restore(); }
 function acorn(g, x, y, s) {
   g.save(); g.translate(x, y); g.scale(s, s); softShadow(g, 0, 18, 16, 5, .35, 2, 3);
   ellipse(g, 0, 6, 13, 16, rg(g, -4, 0, 1, 0, 6, 18, ['#e8a858', '#b86a28', '#7a4214']));
@@ -171,8 +181,7 @@ export class Leaves extends Game {
         softShadow(g, p.x, p.y + 22, 104, 46, .6, 8, 10);
         const w = p.wob * Math.sin(t * 30) * 4;
         // yığın: alttakiler gölgede (koyu), üsttekiler güneşte; tümsek hissi
-        for (const l of p.leaves) { const up = clamp(-l.dy / 70, 0, 1); g.filter = `brightness(${(.72 + .4 * up).toFixed(2)})`; drawLeaf(g, p.x + l.dx + w, p.y + l.dy, l.s * 1.05, l.rot, l.ci, l.f); }
-        g.filter = 'none';
+        for (const l of p.leaves) { const up = clamp(-l.dy / 70, 0, 1); drawLeaf(g, p.x + l.dx + w, p.y + l.dy, l.s * 1.05, l.rot, l.ci, l.f, litLeaf(l.ci, .72 + .4 * up)); }
         if (this.profile === 'toddler') { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, p.x, p.y - 20, 90, '#ffd890', .1 + .08 * Math.sin(t * 3 + p.x)); g.restore(); }
       }
     }

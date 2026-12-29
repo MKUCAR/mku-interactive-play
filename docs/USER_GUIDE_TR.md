@@ -8,7 +8,7 @@ MKU Interactive Play, projeksiyonla zemine veya duvara yansıtılan, kamerayla h
 - Zeminde en az 2,5 × 1,5 m boş, kaymayan bir alan.
 
 ## 2. Kurulum
-1. `MKU_Interactive_Play_2.27.1.zip` dosyasını bir klasöre açın ve içindeki `setup.cmd` dosyasını çift tıklayın.
+1. `MKU_Interactive_Play_2.27.2.zip` dosyasını bir klasöre açın ve içindeki `setup.cmd` dosyasını çift tıklayın.
 2. Windows “bilinmeyen yayımcı” (SmartScreen) uyarısı gösterebilir, çünkü dosya dijital olarak imzalı değildir. **Ek bilgi → Yine de çalıştır** seçeneğiyle devam edebilirsiniz. Dosyayı yalnızca güvendiğiniz kaynaktan aldıysanız bunu yapın.
 3. Kurulum yönetici izni istemez. Uygulama `%LOCALAPPDATA%\Programs\MKU Interactive Play` klasörüne kurulur. Masaüstüne ve Başlat menüsüne kısayol eklenir.
 4. **Kaldırma:** Ayarlar → Uygulamalar → *MKU Interactive Play* → Kaldır. Ayarlar ve kalibrasyon kayıtlarını saklamayı ya da silmeyi seçebilirsiniz.

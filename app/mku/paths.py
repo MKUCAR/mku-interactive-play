@@ -14,7 +14,7 @@ import threading
 from pathlib import Path
 
 APP_NAME = "MKU Interactive Play"
-APP_VERSION = "2.27.1"
+APP_VERSION = "2.27.2"
 
 
 def base_dir() -> Path:

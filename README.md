@@ -7,7 +7,7 @@ Projeksiyonla zemine yansıtılan ve kamerayla hareket algılayan **135 oyun ve 
 ## Hızlı kurulum
 
 ### 1. Kurulum dosyasını indirin
-**➡️ [MKU_Interactive_Play_2.27.1.zip dosyasını indir](https://github.com/MKUCAR/mku-interactive-play/releases/download/v2.27.1/MKU_Interactive_Play_2.27.1.zip)** (yaklaşık 300 MB)
+**➡️ [MKU_Interactive_Play_2.27.2.zip dosyasını indir](https://github.com/MKUCAR/mku-interactive-play/releases/download/v2.27.2/MKU_Interactive_Play_2.27.2.zip)** (yaklaşık 300 MB)
 
 GitHub hesabı ya da giriş gerekmez; bağlantıya tıklayınca indirme başlar.
 
